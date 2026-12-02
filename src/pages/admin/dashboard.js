@@ -1,15 +1,11 @@
-import React, { useState } from "react";
+import React from "react";
 import Sidebar from "./components/Sidebar";
 import DashboardContent from "./components/DashboardContent";
 import "./css/dashboard.css";
 
 const Dashboard = () => {
 
-    const [open, setOpen] = useState(true);
-
-    const toggleSidebar = () => {
-        setOpen(!open);
-    };
+    const open = true;
 
     return (
         <div className="dashboard-wrapper">
