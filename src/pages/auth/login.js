@@ -1,0 +1,100 @@
+import React, { useEffect, useState } from 'react';
+import '../../css/style.css';
+import api from '../../api';
+import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+
+export default function Login() {
+
+    const navigate = useNavigate();
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const [formData, setData] = useState({
+        email: '',
+        password: ''
+    })
+
+    const inputHandle = (e) => {
+        const { name, value } = e.target;
+        setData((formData) => ({
+            ...formData,
+            [name]: value,
+        }));
+    }
+
+    const loginData = async (e) => {
+
+        try {
+            e.preventDefault();
+            setIsSubmitting(true);
+
+            const response = await api.post('/loginUser', formData);
+
+            if (response.data.sts === 1) {
+                console.log(response.data.message);
+            }
+            else if (response.data.sts === 2) {
+                console.log(response.data.message);
+            }
+            else if (response.data.sts === 3) {
+                alert(response.data.message);
+                localStorage.setItem('token', response.data.token);
+                localStorage.setItem('username', response.data.username);
+                window.dispatchEvent(new Event('auth-change'));
+                navigate('/dashboard');
+            }
+        } catch (error) {
+            if (error.response) {
+                console.error('API Error:', error.response.data);
+                alert(
+                    error.response.data.message ||
+                    'Login request failed.'
+                );
+            } else if (error.request) {
+                console.error('No response from server:', error.message);
+                alert('Server is not responding. Please try again.');
+            } else {
+                console.error('Request Error:', error.message);
+                alert(error.message);
+            }
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    useEffect(() => {
+        const token = localStorage.getItem('token');
+        if (token) {
+            alert('Already Login Please Logout');
+            navigate('/home');
+        }
+    }, [navigate])
+
+    return (
+        <form className="register-form" onSubmit={loginData}>
+
+            <h3>Login Now</h3>
+
+            <div className="form-group">
+                <label htmlFor="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                    placeholder="Enter your email" onChange={inputHandle} required />
+            </div>
+
+            <div className="form-group">
+                <label htmlFor="password">Password</label>
+                <input type="password" id="password" name="password"
+                    placeholder="Enter your password" onChange={inputHandle} required />
+            </div>
+
+            <button type="submit" className="register-btn" disabled={isSubmitting}>
+                {isSubmitting ? 'Logging in...' : 'Login'}
+            </button>
+
+            <div class="login-link">
+                Don't have an account? <Link to="/register">Register</Link>
+            </div>
+
+        </form>
+    )
+}
