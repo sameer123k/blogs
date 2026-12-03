@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import '../../css/style.css';
-import api from '../../api';
+import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 
@@ -26,10 +26,16 @@ export default function Register() {
 
     const submitData = async (e) => {
         e.preventDefault();
+        const registerUrl = process.env.REACT_APP_adduser;
+        if (!registerUrl) {
+            alert('Registration API URL is not configured.');
+            return;
+        }
+
         setIsSubmitting(true);
 
         try {
-            const response = await api.post('/addUser', formData);
+            const response = await axios.post(registerUrl, formData);
             alert(response.data.message);
             navigate('/login');
         } catch (error) {
