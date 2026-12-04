@@ -5,11 +5,6 @@
 /.pnp
 .pnp.js
 
-# environment variables
-.env
-.env.*
-!.env.example
-
 # testing
 /coverage
 

@@ -26,8 +26,7 @@ export default function Register() {
 
     const submitData = async (e) => {
         e.preventDefault();
-        const registerUrl = process.env.REACT_APP_adduser
-            || 'https://backend-git-main-sameer123ks-projects.vercel.app/api/adduser';
+        const registerUrl = process.env.REACT_APP_adduser;
 
         setIsSubmitting(true);
 
