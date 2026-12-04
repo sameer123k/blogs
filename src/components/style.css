@@ -121,7 +121,7 @@
         padding: 0 20px;
     }
 
-        .menu-toggle {
+    .menu-toggle {
         width: 42px;
         height: 42px;
         border: none;
@@ -194,9 +194,9 @@
         padding: 0 14px;
     }
 
-    .register-form{
-        max-width:250px;
-        width:100%;
+    .register-form {
+        max-width: 250px;
+        width: 100%;
     }
 
     .logo-icon {
@@ -492,6 +492,7 @@
     box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
     padding: 3px 15px;
     border-radius: 3px;
+    text-decoration: none;
 }
 
 .afterLogin .profilediv h3 {

@@ -31,7 +31,7 @@ const Header = () => {
 
     const logout = async () => {
         try {
-            const response = await api.delete('/deletetoken', { data: tokenIs });
+            const response = await api.delete(process.env.REACT_APP_deletetoken, { data: tokenIs });
             // console.log(response.data);
             if (response.data.status === 0) {
                 alert(response.data.message);
