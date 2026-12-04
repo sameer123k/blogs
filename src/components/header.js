@@ -109,19 +109,6 @@ const Header = () => {
                     )
                     }
                 </div>
-
-                {/* Mobile Menu Button */}
-                <button
-                    className={`menu-toggle ${menuOpen ? "open" : ""}`}
-                    onClick={() => setMenuOpen(!menuOpen)}
-                    aria-label="Toggle navigation menu"
-                    aria-expanded={menuOpen}
-                    aria-controls="main-navigation"
-                >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
             </div>
         </header>
     );
