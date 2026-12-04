@@ -24,7 +24,10 @@ export default function Sidebar({ open }) {
   ];
 
   return (
-    <aside className={`sidebar-drawer ${open ? "sidebar-open" : "sidebar-closed"}`}>
+    <aside
+      id="dashboard-sidebar"
+      className={`sidebar-drawer ${open ? "sidebar-open" : "sidebar-closed"}`}
+    >
 
       <Grid container>
 

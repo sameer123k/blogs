@@ -11,8 +11,44 @@
 .dashboard-main {
   flex: 1;
   min-width: 0;
+  width: 0;
   display: flex;
   flex-direction: column;
+}
+
+.dashboard-header {
+  min-height: 64px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #edf0f5;
+  box-sizing: border-box;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 18px;
+}
+
+.dashboard-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  cursor: pointer;
+}
+
+.dashboard-sidebar-backdrop {
+  display: none;
 }
 
 .dashboard-content {
@@ -136,6 +172,8 @@
 .sidebar-drawer {
   width: 250px;
   flex-shrink: 0;
+  box-sizing: border-box;
+  background: #172033;
 }
 
 .sidebar-drawer .MuiDrawer-paper {
@@ -330,7 +368,7 @@
     margin: 0;
     font-size: 23px;
     font-weight: 600;
-    color: #000;
+    color: #ffffff;
 }
 
 /* Menu */
@@ -364,7 +402,7 @@
     align-items: center;
     gap: 14px;
     padding: 12px 15px;
-    color: #000;
+    color: #cbd5e1;
     text-decoration: none;
     border-radius: 7px;
     font-size: 14px;
@@ -793,4 +831,67 @@
     margin-left: 57px;
   }
 
+}
+
+@media (max-width: 768px) {
+  .dashboard-wrapper {
+    overflow: hidden;
+  }
+
+  .dashboard-main {
+    width: 100%;
+  }
+
+  .dashboard-header {
+    min-height: 56px;
+    padding: 0 14px;
+  }
+
+  .sidebar-drawer {
+    position: fixed;
+    top: 72px;
+    bottom: 0;
+    left: 0;
+    z-index: 1100;
+    width: min(250px, 85vw);
+    overflow-y: auto;
+    transition: transform 0.25s ease, visibility 0.25s ease;
+  }
+
+  .sidebar-drawer.sidebar-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .sidebar-drawer.sidebar-closed {
+    width: min(250px, 85vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+
+  .dashboard-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 72px 0 0;
+    z-index: 1099;
+    border: 0;
+    padding: 0;
+    background: rgba(15, 23, 42, 0.45);
+  }
+
+  .blog-dashboard {
+    padding: 14px;
+  }
+
+  .dashboard-section {
+    padding: 14px;
+  }
+
+  .section-header {
+    flex-wrap: wrap;
+  }
+
+  .comment-content {
+    min-width: 0;
+  }
 }
