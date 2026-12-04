@@ -28,7 +28,7 @@ export default function Login() {
             e.preventDefault();
             setIsSubmitting(true);
 
-            const response = await api.post('/loginUser', formData);
+            const response = await api.post(process.env.REACT_APP_loginuser, formData);
 
             if (response.data.sts === 1) {
                 console.log(response.data.message);
