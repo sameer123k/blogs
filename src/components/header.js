@@ -62,12 +62,7 @@ const Header = () => {
                 </a>
 
                 {islogin ? (
-                    <nav className={`nav-menu ${menuOpen ? "active" : ""}`}>
-                        <Link to="/dashboard">Dashboard</Link>
-                        <Link to="/">Add Blogs</Link>
-                        <Link to="/">Edit Blogs</Link>
-                        <Link to="/">Delete Blogs</Link>
-                    </nav>
+                    <></>
                 ) : (
 
                     <nav className={`nav-menu ${menuOpen ? "active" : ""}`}>
