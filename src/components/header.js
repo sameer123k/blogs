@@ -57,7 +57,7 @@ const Header = () => {
         <header className="header">
             <div className="header-container">
                 {/* Logo */}
-                <a href="/" className="header-logo" onClick={closeMenu}>
+                <a href="/" target="_blank" className="header-logo" onClick={closeMenu}>
                     <img src={Logo} alt="logo" />
                 </a>
 
@@ -77,10 +77,10 @@ const Header = () => {
                 <div>
                     {islogin ? (
                         <div className="afterLogin">
-                            <div className="profilediv">
+                            <a href="/dashboard" className="profilediv">
                                 <img src={avatar} alt="avatar" ></img>
                                 <h3>{usernameIs}</h3>
-                            </div>
+                            </a>
                             <div>
                                 <Link
                                     to="" onClick={logout}
