@@ -57,7 +57,7 @@ const Header = () => {
         <header className="header">
             <div className="header-container">
                 {/* Logo */}
-                <a href="/" target="_blank" className="header-logo" onClick={closeMenu}>
+                <a href="/" className="header-logo" onClick={closeMenu}>
                     <img src={Logo} alt="logo" />
                 </a>
 
