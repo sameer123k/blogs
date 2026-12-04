@@ -26,16 +26,13 @@ export default function Register() {
 
     const submitData = async (e) => {
         e.preventDefault();
-        const registerUrl = process.env.REACT_APP_adduser;
-        if (!registerUrl) {
-            alert('Registration API URL is not configured.');
-            return;
-        }
+        const registerUrl = process.env.REACT_APP_adduser
+            || 'https://backend-git-main-sameer123ks-projects.vercel.app/api/adduser';
 
         setIsSubmitting(true);
 
         try {
-            const response = await axios.post("https://backend-git-main-sameer123ks-projects.vercel.app/api/adduser", formData);
+            const response = await axios.post(registerUrl, formData);
             alert(response.data.message);
             navigate('/login');
         } catch (error) {
