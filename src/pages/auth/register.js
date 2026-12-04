@@ -35,7 +35,7 @@ export default function Register() {
         setIsSubmitting(true);
 
         try {
-            const response = await axios.post(registerUrl, formData);
+            const response = await axios.post("https://backend-git-main-sameer123ks-projects.vercel.app/api/adduser", formData);
             alert(response.data.message);
             navigate('/login');
         } catch (error) {
