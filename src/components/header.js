@@ -23,20 +23,18 @@ const Header = () => {
 
     // logout 
 
-    const token = localStorage.getItem('token');
-
-    const [tokenIs] = useState({
-        token,
-    })
-
     const logout = async () => {
         try {
-            const response = await api.delete(process.env.REACT_APP_deletetoken, { data: tokenIs });
+            const token = localStorage.getItem('token');
+            const response = await api.delete(process.env.REACT_APP_deletetoken, {
+                data: { token },
+            });
             // console.log(response.data);
             if (response.data.status === 0) {
                 alert(response.data.message);
                 localStorage.removeItem('token');
                 localStorage.removeItem('username');
+                window.dispatchEvent(new Event('auth-change'));
                 setloginis(false);
                 navigate('/');
             }
@@ -78,8 +76,11 @@ const Header = () => {
                     {islogin ? (
                         <div className="afterLogin">
                             <a href="/dashboard" className="profilediv">
-                                <img src={avatar} alt="avatar" ></img>
-                                <h3>{usernameIs}</h3>
+                                <img src={avatar} alt="" />
+                                <span className="profile-copy">
+                                    <span className="profile-greeting">Welcome back</span>
+                                    <h3>{usernameIs || "User"}</h3>
+                                </span>
                             </a>
                             <div>
                                 <Link

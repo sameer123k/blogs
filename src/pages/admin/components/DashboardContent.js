@@ -137,7 +137,7 @@ export default function DashboardContent() {
 
         <Grid container spacing={3}>
           {stats.map((item, index) => (
-            <Grid item xs={12} sm={6} lg={3} key={index}>
+            <Grid size={{ xs: 12, sm: 6, lg: 3 }} key={index}>
               <div className="stat-card">
 
                 <div className="stat-content">

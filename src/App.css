@@ -10,6 +10,21 @@
   flex-direction: column;
 }
 
+.app-shell.dashboard-shell {
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dashboard-shell .header {
+  flex-shrink: 0;
+}
+
+.dashboard-shell .app-main {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .App {
   text-align: center;
 }

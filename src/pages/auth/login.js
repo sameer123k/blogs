@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import '../../css/style.css';
 import api from '../../api';
-import { useNavigate } from 'react-router-dom';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 export default function Login() {
 
     const navigate = useNavigate();
+    const location = useLocation();
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const [formData, setData] = useState({
@@ -41,7 +41,7 @@ export default function Login() {
                 localStorage.setItem('token', response.data.token);
                 localStorage.setItem('username', response.data.username);
                 window.dispatchEvent(new Event('auth-change'));
-                navigate('/dashboard');
+                navigate(location.state?.from?.pathname || '/dashboard', { replace: true });
             }
         } catch (error) {
             if (error.response) {
@@ -91,7 +91,7 @@ export default function Login() {
                 {isSubmitting ? 'Logging in...' : 'Login'}
             </button>
 
-            <div class="login-link">
+            <div className="login-link">
                 Don't have an account? <Link to="/register">Register</Link>
             </div>
 
