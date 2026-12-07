@@ -1,13 +1,50 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import App from './App';
+import api from './api';
 
 jest.mock('./api', () => ({
   post: jest.fn().mockResolvedValue({ data: { status: 0 } })
 }));
 
 afterEach(() => {
+  jest.clearAllMocks();
   localStorage.clear();
   window.history.replaceState({}, '', '/');
+});
+
+test('does not verify a token when nobody is logged in', () => {
+  render(<App />);
+
+  expect(api.post).not.toHaveBeenCalled();
+});
+
+test('sends the stored token in both the body and authorization header', async () => {
+  localStorage.setItem('token', 'verify-me');
+
+  render(<App />);
+
+  await waitFor(() => {
+    expect(api.post).toHaveBeenCalledWith(
+      process.env.REACT_APP_verifytoken,
+      { token: 'verify-me' },
+      { headers: { Authorization: 'Bearer verify-me' } }
+    );
+  });
+});
+
+test('clears an invalid token when verification responds with 401', async () => {
+  api.post.mockRejectedValueOnce({ response: { status: 401 } });
+  localStorage.setItem('token', 'expired-token');
+  localStorage.setItem('username', 'Test User');
+  window.history.pushState({}, '', '/dashboard');
+
+  render(<App />);
+
+  await waitFor(() => {
+    expect(localStorage.getItem('token')).toBeNull();
+    expect(localStorage.getItem('username')).toBeNull();
+    expect(window.location.pathname).toBe('/login');
+  });
 });
 
 test('keeps the shared header and footer on the authenticated dashboard', () => {

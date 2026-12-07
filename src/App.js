@@ -12,34 +12,31 @@ import api from './api';
 
 function App() {
 
-  const token = localStorage.getItem('token');
-
   useEffect(() => {
-    if (!token) {
-      return;
-    }
-
     const verifyToken = async () => {
-      try {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        return;
+      }
 
-        const response = await api.post('/verifytoken', { token });
-        // console.log(response);
-        if (response?.data?.status === 0) {
-          // console.log(response.data.message);
-        }
-        else {
+      try {
+        await api.post(process.env.REACT_APP_verifytoken, { token }, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+      } catch (error) {
+        if (error.response?.status === 401) {
           localStorage.removeItem('token');
           localStorage.removeItem('username');
           window.dispatchEvent(new Event('auth-change'));
+          return;
         }
-      } catch (error) {
-        console.log(error);
+
+        console.error('Token verification failed:', error.response?.data || error.message);
       }
     };
     verifyToken();
 
-
-  }, [token])
+  }, []);
 
   return (
     <BrowserRouter>
