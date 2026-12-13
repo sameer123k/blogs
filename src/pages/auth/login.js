@@ -37,9 +37,11 @@ export default function Login() {
                 console.log(response.data.message);
             }
             else if (response.data.sts === 3) {
-                alert(response.data.message);
+                // alert(response.data.message);
+                console.log(response);
                 localStorage.setItem('token', response.data.token);
                 localStorage.setItem('username', response.data.username);
+                localStorage.setItem('useremail', response.data.userEmail);
                 window.dispatchEvent(new Event('auth-change'));
                 navigate(location.state?.from?.pathname || '/dashboard', { replace: true });
             }
