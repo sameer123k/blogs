@@ -3,9 +3,13 @@ import axios from 'axios';
 
 export default function ChangePassword() {
 
+    const useEmailIs = localStorage.getItem('useremail');
+
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const [formData, setData] = useState('');
+    const [formData, setData] = useState({
+        "email": useEmailIs,
+    });
 
     const addValue = (e) => {
         const { name, value } = e.target;
@@ -18,13 +22,11 @@ export default function ChangePassword() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
-        console.log(formData);
-
+        // console.log(formData);
         try {
             await new Promise((resolve) => setTimeout(resolve, 1000));
             const response = await axios.post(process.env.REACT_APP_changepassword, formData);
-            console.log(response);
-
+            alert(response.data.message);
         } finally {
             setIsSubmitting(false);
         }
@@ -36,13 +38,13 @@ export default function ChangePassword() {
 
             <div className="form-group">
                 <label htmlFor="Old Password">Old Password</label>
-                <input type="password" id="Old-Password" name="Old Password" onChange={addValue}
+                <input type="password" id="oldpassword" name="oldpassword" onChange={addValue}
                     placeholder="Old Password" required />
             </div>
 
             <div className="form-group">
                 <label htmlFor="New Password">New Password</label>
-                <input type="password" id="New-Password" name="New Password" onChange={addValue}
+                <input type="password" id="newpassword" name="newpassword" onChange={addValue}
                     placeholder="Old Password" required />
             </div>
 
