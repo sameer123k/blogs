@@ -31,18 +31,17 @@ export default function Login() {
             const response = await api.post(process.env.REACT_APP_loginuser, formData);
 
             if (response.data.sts === 1) {
-                console.log(response.data.message);
+                alert(response.data.message);
             }
             else if (response.data.sts === 2) {
-                console.log(response.data.message);
+                alert(response.data.message);
             }
             else if (response.data.sts === 3) {
-                // alert(response.data.message);
-                console.log(response);
                 localStorage.setItem('token', response.data.token);
                 localStorage.setItem('username', response.data.username);
                 localStorage.setItem('useremail', response.data.userEmail);
                 window.dispatchEvent(new Event('auth-change'));
+                alert(response.data.message);
                 navigate(location.state?.from?.pathname || '/dashboard', { replace: true });
             }
         } catch (error) {

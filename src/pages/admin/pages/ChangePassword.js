@@ -22,7 +22,6 @@ export default function ChangePassword() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
-        // console.log(formData);
         try {
             await new Promise((resolve) => setTimeout(resolve, 1000));
             const response = await axios.post(process.env.REACT_APP_changepassword, formData);

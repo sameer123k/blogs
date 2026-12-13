@@ -10,6 +10,7 @@ const Header = () => {
     const navigate = useNavigate();
 
     const [islogin, setloginis] = useState(() => Boolean(localStorage.getItem('token')));
+    const [isLoggingOut, setIsLoggingOut] = useState(false);
 
     useEffect(() => {
         const syncLoginState = () => setloginis(Boolean(localStorage.getItem('token')));
@@ -21,33 +22,43 @@ const Header = () => {
         };
     }, [])
 
-    // logout 
+    const logout = async (event) => {
+        event.preventDefault();
 
-    const logout = async () => {
+        if (isLoggingOut) {
+            return;
+        }
+
+        setIsLoggingOut(true);
+
         try {
             const token = localStorage.getItem('token');
             const response = await api.delete(process.env.REACT_APP_deletetoken, {
                 data: { token },
             });
-            // console.log(response.data);
             if (response.data.status === 0) {
-                alert(response.data.message);
                 localStorage.removeItem('token');
                 localStorage.removeItem('username');
+                localStorage.removeItem('useremail');
                 window.dispatchEvent(new Event('auth-change'));
                 setloginis(false);
+                alert(response.data.message);
                 navigate('/');
+            } else {
+                alert(response.data.message || 'Logout failed.');
             }
         } catch (error) {
-            console.log(error.response?.data || error.message);
+            const message = error.response?.data?.message || 'Logout failed. Please try again.';
+            console.error('Logout failed:', error.response?.data || error.message);
+            alert(message);
+        } finally {
+            setIsLoggingOut(false);
         }
     };
 
     const [menuOpen, setMenuOpen] = useState(false);
 
     const closeMenu = () => setMenuOpen(false);
-
-    // username 
 
     const usernameIs = localStorage.getItem('username');
 
@@ -83,12 +94,14 @@ const Header = () => {
                                 </span>
                             </a>
                             <div>
-                                <Link
-                                    to="" onClick={logout}
+                                <button
+                                    type="button"
+                                    onClick={logout}
                                     className="nav-cta desktop-cta"
+                                    disabled={isLoggingOut}
                                 >
-                                    Logout
-                                </Link>
+                                    {isLoggingOut ? 'Logging out...' : 'Logout'}
+                                </button>
                             </div>
                         </div>
                     ) : (
