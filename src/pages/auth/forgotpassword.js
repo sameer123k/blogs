@@ -41,7 +41,7 @@ export default function Forgotpassword() {
 
     setIsSubmitting(true);
     try {
-      const response = await axios.post("http://localhost:5000/api/resetpass", formdata);
+      const response = await axios.post(process.env.REACT_APP_resetpass, formdata);
       if (response.data.sts === 0) {
         setOtpSent(true);
         setOtpVerified(false);
@@ -60,7 +60,7 @@ export default function Forgotpassword() {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      const response = await axios.post("http://localhost:5000/api/verifyresetotp", {
+      const response = await axios.post(process.env.REACT_APP_otpverify, {
         email: formdata.email,
         otp
       });
@@ -89,7 +89,7 @@ export default function Forgotpassword() {
 
     setIsSubmitting(true);
     try {
-      const response = await axios.post("http://localhost:5000/api/resetpassword", {
+      const response = await axios.post(process.env.REACT_APP_resetpassword, {
         resetToken,
         newPassword
       });
