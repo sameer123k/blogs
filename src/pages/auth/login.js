@@ -96,6 +96,10 @@ export default function Login() {
                 Don't have an account? <Link to="/register">Register</Link>
             </div>
 
+            <div className="login-link">
+                <Link to="/forgot-password">Forgot Password?</Link>
+            </div>
+
         </form>
     )
 }

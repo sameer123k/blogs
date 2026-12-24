@@ -9,6 +9,7 @@ import NotFound from './pages/public/notfound';
 import { useEffect, useState } from 'react';
 import Dashboard from './pages/admin/dashboard';
 import api from './api';
+import Forgotpassword from './pages/auth/forgotpassword';
 
 function App() {
 
@@ -81,6 +82,7 @@ function AppShell() {
           <Route path="/home" element={<Bloglisting />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
+          <Route path='/forgot-password' element={< Forgotpassword />} />
           <Route
             path="/dashboard/*"
             element={
