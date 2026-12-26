@@ -20,7 +20,6 @@ export default function Categories() {
     const [parentCategory, setParentCategory] = useState("");
     const [status, setStatus] = useState("active");
     const [message, setMessage] = useState("");
-    const [selectedCategory, setSelectedCategory] = useState({ user: "" });
 
     const fetchCategories = async () => {
         try {
